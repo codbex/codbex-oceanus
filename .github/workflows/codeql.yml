@@ -13,4 +13,7 @@ on:
 jobs:
   sast-codeql-analyze:
     uses: codbex/codbex-infra/.github/workflows/platform-codeql-pr-push.yaml@main
+    with:
+      # No JavaScript or TypeScript sources: CodeQL fails a language it finds no code for.
+      languages: '["java-kotlin"]'
     secrets: inherit
